@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,7 +14,7 @@ type Errors = Partial<Record<"nombre" | "email" | "mensaje", string>>;
 
 export function ContactForm() {
   const { t, language } = useLanguage();
-  
+
   const [form, setForm] = useState({
     nombre: "",
     email: "",
@@ -45,7 +45,7 @@ export function ContactForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate()) return;
-    
+
     setLoading(true);
 
     // Enviar datos al Server Action
@@ -60,7 +60,10 @@ export function ContactForm() {
       });
     } else {
       toast.error("Error", {
-        description: language === "es" ? "No se pudo enviar el mensaje." : "Failed to send message.",
+        description:
+          language === "es"
+            ? "No se pudo enviar el mensaje."
+            : "Failed to send message.",
       });
     }
   }
@@ -74,19 +77,20 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-pine/10 bg-card px-8 py-16 text-center">
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-pine text-cream">
+      <div className="relative overflow-hidden rounded-3xl border border-cobalt/20 bg-porcelain-light px-8 py-16 text-center shadow-soft animate-scale-in">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cobalt to-cyan" />
+        <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-cobalt to-cyan text-porcelain-light shadow-glow-cobalt">
           <CheckCircle2 className="h-8 w-8" />
         </span>
-        <h3 className="mt-6 font-display text-2xl text-pine">
+        <h3 className="mt-6 font-display text-2xl font-bold text-midnight">
           {t.contact.successTitle}
         </h3>
-        <p className="mt-2 max-w-sm text-espresso/70">
+        <p className="mx-auto mt-2 max-w-sm leading-relaxed text-ink/70">
           {t.contact.successDesc}
         </p>
         <Button
           variant="outline"
-          className="mt-8"
+          className="mt-8 rounded-full border-cobalt/30 px-6 text-cobalt hover:bg-cobalt hover:text-porcelain-light"
           onClick={() => {
             setForm({ nombre: "", email: "", asunto: "", mensaje: "" });
             setSent(false);
@@ -102,24 +106,32 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-pine/10 bg-card p-6 sm:p-8"
+      className="relative overflow-hidden rounded-3xl border border-ink/10 bg-porcelain-light p-6 shadow-soft sm:p-9"
     >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cobalt via-cyan to-cobalt-light" />
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="nombre">{t.contact.name}</Label>
+          <Label htmlFor="nombre" className="text-xs font-bold uppercase tracking-wider text-ink/70">
+            {t.contact.name}
+          </Label>
           <Input
             id="nombre"
             value={form.nombre}
             onChange={(e) => update("nombre", e.target.value)}
             placeholder={t.contact.placeholderName}
             aria-invalid={!!errors.nombre}
+            className="h-11 rounded-xl border-ink/15 bg-porcelain/60 transition-all focus-visible:border-cobalt focus-visible:ring-cobalt/25"
           />
           {errors.nombre && (
-            <p className="text-xs text-destructive">{errors.nombre}</p>
+            <p className="text-xs font-medium text-destructive">{errors.nombre}</p>
           )}
         </div>
+
         <div className="space-y-2">
-          <Label htmlFor="email">{t.contact.email}</Label>
+          <Label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-ink/70">
+            {t.contact.email}
+          </Label>
           <Input
             id="email"
             type="email"
@@ -127,35 +139,42 @@ export function ContactForm() {
             onChange={(e) => update("email", e.target.value)}
             placeholder={t.contact.placeholderEmail}
             aria-invalid={!!errors.email}
+            className="h-11 rounded-xl border-ink/15 bg-porcelain/60 transition-all focus-visible:border-cobalt focus-visible:ring-cobalt/25"
           />
           {errors.email && (
-            <p className="text-xs text-destructive">{errors.email}</p>
+            <p className="text-xs font-medium text-destructive">{errors.email}</p>
           )}
         </div>
       </div>
 
       <div className="mt-5 space-y-2">
-        <Label htmlFor="asunto">{t.contact.subject}</Label>
+        <Label htmlFor="asunto" className="text-xs font-bold uppercase tracking-wider text-ink/70">
+          {t.contact.subject}
+        </Label>
         <Input
           id="asunto"
           value={form.asunto}
           onChange={(e) => update("asunto", e.target.value)}
           placeholder={t.contact.placeholderSubject}
+          className="h-11 rounded-xl border-ink/15 bg-porcelain/60 transition-all focus-visible:border-cobalt focus-visible:ring-cobalt/25"
         />
       </div>
 
       <div className="mt-5 space-y-2">
-        <Label htmlFor="mensaje">{t.contact.message}</Label>
+        <Label htmlFor="mensaje" className="text-xs font-bold uppercase tracking-wider text-ink/70">
+          {t.contact.message}
+        </Label>
         <Textarea
           id="mensaje"
           value={form.mensaje}
           onChange={(e) => update("mensaje", e.target.value)}
           placeholder={t.contact.placeholderMessage}
-          rows={6}
+          rows={5}
           aria-invalid={!!errors.mensaje}
+          className="rounded-xl border-ink/15 bg-porcelain/60 transition-all focus-visible:border-cobalt focus-visible:ring-cobalt/25"
         />
         {errors.mensaje && (
-          <p className="text-xs text-destructive">{errors.mensaje}</p>
+          <p className="text-xs font-medium text-destructive">{errors.mensaje}</p>
         )}
       </div>
 
@@ -163,10 +182,19 @@ export function ContactForm() {
         type="submit"
         size="lg"
         disabled={loading}
-        className="mt-6 w-full sm:w-auto"
+        className="mt-7 w-full rounded-full bg-cobalt px-8 font-semibold text-porcelain-light shadow-sm transition-all duration-300 hover:bg-cobalt-deep hover:shadow-glow-cobalt sm:w-auto"
       >
-        {loading ? t.contact.sending : t.contact.send}
-        {!loading && <Send className="h-4 w-4" />}
+        {loading ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            {t.contact.sending}
+          </>
+        ) : (
+          <>
+            {t.contact.send}
+            <Send className="h-4 w-4" />
+          </>
+        )}
       </Button>
     </form>
   );

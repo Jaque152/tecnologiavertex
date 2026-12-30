@@ -24,41 +24,53 @@ export function AddToCart({ product }: { product: Product }) {
   const totalWithIva = product.price * qty * (1 + IVA_RATE);
 
   return (
-    <div className="mt-8 rounded-2xl border border-pine/10 bg-cream-light p-6">
-      <p className="eyebrow text-gold-deep">{t.cart.selectQty}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-4">
-        <div className="flex items-center rounded-lg border border-pine/20 bg-card">
+    <div className="relative mt-8 overflow-hidden rounded-2xl border border-ink/10 bg-porcelain-light p-6 shadow-soft">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cobalt to-cyan" />
+
+      <p className="eyebrow inline-flex items-center gap-2 text-cobalt">
+        <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
+        {t.cart.selectQty}
+      </p>
+
+      <div className="mt-5 flex flex-wrap items-center gap-4">
+        <div className="flex items-center rounded-full border border-ink/15 bg-porcelain p-1">
           <button
             type="button"
             aria-label="Disminuir"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
-            className="grid h-12 w-12 place-items-center text-pine transition-colors hover:bg-pine/10"
+            className="grid h-10 w-10 place-items-center rounded-full text-midnight transition-colors hover:bg-porcelain-light hover:text-cobalt"
           >
             <Minus className="h-4 w-4" />
           </button>
-          <span className="w-12 text-center font-display text-lg font-semibold text-pine">
+          <span className="w-11 text-center font-display text-lg font-bold tabular-nums text-midnight">
             {qty}
           </span>
           <button
             type="button"
             aria-label="Aumentar"
             onClick={() => setQty((q) => q + 1)}
-            className="grid h-12 w-12 place-items-center text-pine transition-colors hover:bg-pine/10"
+            className="grid h-10 w-10 place-items-center rounded-full text-midnight transition-colors hover:bg-porcelain-light hover:text-cobalt"
           >
             <Plus className="h-4 w-4" />
           </button>
         </div>
-        <Button size="lg" onClick={handleAdd} className="flex-1 sm:flex-none">
+
+        <Button
+          size="lg"
+          onClick={handleAdd}
+          className="h-12 flex-1 rounded-full bg-gradient-to-r from-cobalt to-cyan px-7 font-semibold text-midnight-deep shadow-glow-cobalt transition-all duration-300 hover:brightness-110 sm:flex-none"
+        >
           <ShoppingBag className="h-4 w-4" />
           {t.cart.addToCart}
         </Button>
       </div>
-      <p className="mt-4 text-sm text-muted-foreground">
-        {t.cart.estimatedTotal}{" "}
-        <span className="font-semibold text-pine">
+
+      <div className="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-sm">
+        <span className="text-ink/60">{t.cart.estimatedTotal}</span>
+        <span className="font-display text-lg font-bold tabular-nums text-midnight">
           {formatMXN(totalWithIva)}
         </span>
-      </p>
+      </div>
     </div>
   );
 }

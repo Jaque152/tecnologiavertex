@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ClientBody from "./ClientBody";
 import Script from "next/script";
@@ -8,24 +8,22 @@ import { Toaster } from "@/components/ui/sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
-const fraunces = Fraunces({
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
-const manrope = Manrope({
+const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Softurix — Capacitación Ejecutiva en Línea",
+  title: "Tecnología Vertex — Formación Ejecutiva y Estrategia Digital",
   description:
-    "Diseñamos experiencias formativas de alto impacto para personas y organizaciones que buscan crecer con visión, solidez y propósito.",
+    "Impulsamos la evolución de profesionales y organizaciones con programas digitales de alto rendimiento, enfoque práctico y visión de futuro.",
 };
 
 export default function RootLayout({
@@ -36,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${fraunces.variable} ${manrope.variable}`}
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable}`}
     >
       <head>
         <Script
@@ -48,7 +46,10 @@ export default function RootLayout({
           src="//unpkg.com/same-runtime/dist/index.global.js"
         />
       </head>
-      <body suppressHydrationWarning className="antialiased">
+      <body
+        suppressHydrationWarning
+        className="bg-porcelain text-ink antialiased"
+      >
         <CartProvider>
           <ClientBody>
             <div className="flex min-h-screen flex-col">
